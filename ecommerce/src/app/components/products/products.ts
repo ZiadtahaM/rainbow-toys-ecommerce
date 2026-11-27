@@ -2,7 +2,7 @@
  * @file products.ts
  * @description Component for RainBow Toys Angular E-commerce Platform
  * @path src/app/components/products
- * @author Your Name
+ * @author Ziad Taha
  * @date 2025-11-20
  * @project RainBow Toys
  */
@@ -27,6 +27,14 @@ export class Products implements OnInit {
   selectedCategory: string = 'All';
   selectedPriceRange: string = 'All';
   priceRanges: string[] = ['All', 'Under $25', '$25-$50', 'Over $50'];
+  searchTerm: string = '';
+  sortBy: string = 'default';
+  sortOptions: { value: string; label: string }[] = [
+    { value: 'default', label: 'Featured' },
+    { value: 'price-asc', label: 'Price: low to high' },
+    { value: 'price-desc', label: 'Price: high to low' },
+    { value: 'name-asc', label: 'Name: A to Z' }
+  ];
 
   constructor(public api: serve, public router: Router, private toastr: ToastrService) {}
 
@@ -34,7 +42,6 @@ export class Products implements OnInit {
     // Load products from your serve service API
     this.api.getProducts().subscribe({
       next: (res: any) => {
-        console.log('Products loaded:', res);
         this.productss = res.products || res;
         this.filteredProducts = [...this.productss];
         
@@ -61,8 +68,32 @@ export class Products implements OnInit {
     this.applyFilters();
   }
 
+  onSearch(term: string) {
+    this.searchTerm = term;
+    this.applyFilters();
+  }
+
+  onSortChange(value: string) {
+    this.sortBy = value;
+    this.applyFilters();
+  }
+
+  resetFilters() {
+    this.selectedCategory = 'All';
+    this.selectedPriceRange = 'All';
+    this.searchTerm = '';
+    this.sortBy = 'default';
+    this.applyFilters();
+  }
+
   private applyFilters() {
     let filtered = [...this.productss];
+
+    // Search by title
+    const term = this.searchTerm.trim().toLowerCase();
+    if (term) {
+      filtered = filtered.filter(product => (product.title || '').toLowerCase().includes(term));
+    }
 
     // Filter by category
     if (this.selectedCategory !== 'All') {
@@ -84,11 +115,23 @@ export class Products implements OnInit {
       }
     }
 
+    // Sort
+    switch (this.sortBy) {
+      case 'price-asc':
+        filtered.sort((a, b) => a.price - b.price);
+        break;
+      case 'price-desc':
+        filtered.sort((a, b) => b.price - a.price);
+        break;
+      case 'name-asc':
+        filtered.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+        break;
+    }
+
     this.filteredProducts = filtered;
   }
 
   addTocCart(item: any) {
-    console.log('Adding to cart:', item);
     this.api.addToCart(item);
     this.toastr.success(`${item.title} added to cart!`);
   }
