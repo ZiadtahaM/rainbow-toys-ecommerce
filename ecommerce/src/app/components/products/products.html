@@ -9,30 +9,10 @@
         </span>
         <h1 class="hero-title">Our Amazing Collection</h1>
         <p class="hero-subtitle">Discover things that spark imagination and support your child's development through play, creativity, and endless fun!</p>
-        <div class="hero-stats d-flex gap-4 mt-4">
-          <div class="stat-item">
-            <div class="stat-number">500+</div>
-            <div class="stat-label">Products</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">50K+</div>
-            <div class="stat-label">Happy Kids</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number">4.9</div>
-            <div class="stat-label">Rating</div>
-          </div>
         </div>
-      </div>
       <div class="col-lg-6 text-center">
         <div class="hero-image-wrapper">
           <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.QbtI-XbcGn4aMv-imAeajAHaEF%3Fcb%3Ducfimg2%26pid%3DApi%26ucfimg%3D1&f=1&ipt=1f4bd2558636f0f948e61a7865351fc04e2f1835b85ee99fd0392d750b72e9bc&ipo=images" alt="Toys Collection" class="img-fluid rounded-3">
-          <div class="floating-badge badge-1">
-            <i class="fas fa-truck"></i> Free Shipping
-          </div>
-          <div class="floating-badge badge-2">
-            <i class="fas fa-shield-alt"></i> Safe & Certified
-          </div>
         </div>
       </div>
     </div>
@@ -67,7 +47,7 @@
               <span class="filter-label">Price Range</span>
             </div>
             <div class="select-wrapper">
-              <select class="form-select rounded-pill">
+              <select class="form-select rounded-pill" [value]="selectedPriceRange" (change)="filterByPriceRange($any($event.target).value)" aria-label="Filter by price range">
                 <option *ngFor="let range of priceRanges" [value]="range">
                   {{range}}
                 </option>
@@ -91,9 +71,14 @@
           </h2>
         </div>
         <div class="col-12 col-md-6 text-md-end mt-3 mt-md-0">
-          <span class="results-text">
-            <i class="fas fa-check-circle text-success me-2"></i>
-            Showing {{filteredProducts.length}} amazing products
+          <div class="d-flex gap-2 justify-content-md-end flex-wrap">
+            <input type="search" class="form-control rounded-pill w-auto" placeholder="Search products" aria-label="Search products" [value]="searchTerm" (input)="onSearch($any($event.target).value)">
+            <select class="form-select rounded-pill w-auto" aria-label="Sort products" [value]="sortBy" (change)="onSortChange($any($event.target).value)">
+              <option *ngFor="let opt of sortOptions" [value]="opt.value">{{opt.label}}</option>
+            </select>
+          </div>
+          <span class="results-text d-block mt-2">
+            Showing {{filteredProducts.length}} products
           </span>
         </div>
       </div>
@@ -190,7 +175,7 @@
           </div>
           <h3>No products found</h3>
           <p>Oops! We couldn't find what you're looking for.<br>Try adjusting your filters or browse all categories</p>
-          <button class="btn btn-warning rounded-pill px-5" (click)="filterByCategory('All')">
+          <button class="btn btn-warning rounded-pill px-5" (click)="resetFilters()">
             <i class="fas fa-th-large me-2"></i>View All Products
           </button>
         </div>
