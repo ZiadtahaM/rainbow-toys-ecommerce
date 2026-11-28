@@ -24,15 +24,17 @@ jobs:
         run: npm ci
         working-directory: ecommerce
 
+      - name: Unit tests
+        run: npx ng test --watch=false --browsers=ChromeHeadless
+        working-directory: ecommerce
+
       - name: Build
         run: npm run build
         working-directory: ecommerce
 
       - name: Deploy to Cloudflare Pages
-        uses: cloudflare/pages-action@v1
+        uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: 'rainbow-toys'
-          directory: 'ecommerce/dist/ecommerce/browser'
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy ecommerce/dist/ecommerce/browser --project-name=rainbow-toys
