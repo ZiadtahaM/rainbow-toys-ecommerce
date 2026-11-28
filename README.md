@@ -1,5 +1,3 @@
-## Visual Preview
-
  
  
  
@@ -46,7 +44,7 @@ graph TD
 * **Language**: TypeScript
 * **Styling**: Modular CSS + Bootstrap v5
 * **Notifications**: ngx-toastr v19
-* **Hosting**: not deployed. A Cloudflare Pages workflow exists, but it needs account secrets and has not deployed this app. This is a demo project, not a production store.
+* **Hosting**: Cloudflare Pages project `mega-ecommerce-project` serves an earlier manual deploy at https://mega-ecommerce-project.pages.dev. This repository's GitHub Actions workflow has not deployed it (secrets missing), so the live site may not match the current code. Demo project, not a production store.
 
 ---
 
@@ -90,4 +88,4 @@ The project is configured for deployment to **Cloudflare Pages** using the Wrang
 npx wrangler pages deploy dist/ecommerce/browser --project-name=mega-ecommerce-project --branch=main
 ```
 
-Status: this repository is not currently deployed. The GitHub Actions workflow needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, which are not set. The Cloudflare project name in the workflow (`rainbow-toys`) differs from the one in the command above, so check which one is real before deploying.
+Status: a Cloudflare Pages site exists at https://mega-ecommerce-project.pages.dev (project `mega-ecommerce-project`, deployed manually with Wrangler). It loads and shows the Rainbow Toys storefront, but its build date and code version are not recorded, so it may be older than this repository. The GitHub Actions workflow here has not deployed anything: it needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, which are not set, and it uses the project name `rainbow-toys`, which differs from `mega-ecommerce-project`.
