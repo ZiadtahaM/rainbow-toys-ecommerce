@@ -1,3 +1,9 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
+import { provideToastr } from 'ngx-toastr';
+import { FormsModule } from '@angular/forms';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Login } from './login';
@@ -8,7 +14,10 @@ describe('Login', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [Login]
+      declarations: [Login],
+      imports: [FormsModule],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([]), provideToastr()],
+      schemas: [NO_ERRORS_SCHEMA]
     })
     .compileComponents();
 
