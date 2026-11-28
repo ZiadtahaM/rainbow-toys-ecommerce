@@ -84,7 +84,7 @@
       </div>
       
       <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-        <div class="col" *ngFor="let item of filteredProducts">
+        <div class="col" *ngFor="let item of pagedProducts">
           <div class="card product-card h-100 border-0 shadow-sm">
             <div class="position-relative product-img-wrapper">
               <img [src]="item.images[0]" class="card-img-top" [alt]="item.title" (click)="veiwproduct(item.id)" style="cursor: pointer;">
@@ -107,8 +107,8 @@
               </div>
               
               <!-- Wishlist Button -->
-              <button class="wishlist-btn">
-                <i class="far fa-heart"></i>
+              <button class="wishlist-btn" (click)="toggleWishlist(item.id)" [attr.aria-label]="wishlist.has(item.id) ? 'Remove from wishlist' : 'Add to wishlist'">
+                <i class="fa-heart" [ngClass]="wishlist.has(item.id) ? 'fas text-danger' : 'far'"></i>
               </button>
             </div>
             
@@ -167,6 +167,21 @@
         </div>
       </div>
       
+      <!-- Pagination -->
+      <nav *ngIf="totalPages > 1" aria-label="Product pages" class="d-flex justify-content-center mt-4">
+        <ul class="pagination">
+          <li class="page-item" [class.disabled]="currentPage === 1">
+            <button class="page-link" (click)="goToPage(currentPage - 1)">Previous</button>
+          </li>
+          <li class="page-item" *ngFor="let p of pages" [class.active]="p === currentPage">
+            <button class="page-link" (click)="goToPage(p)">{{p}}</button>
+          </li>
+          <li class="page-item" [class.disabled]="currentPage === totalPages">
+            <button class="page-link" (click)="goToPage(currentPage + 1)">Next</button>
+          </li>
+        </ul>
+      </nav>
+
       <!-- No products found -->
       <div *ngIf="filteredProducts.length === 0" class="text-center py-5">
         <div class="empty-state">
