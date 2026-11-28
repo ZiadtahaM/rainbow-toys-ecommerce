@@ -1,12 +1,8 @@
-# Rainbow Toys E-Commerce Platform
-
-
 ## Visual Preview
 
-<div align="center">
-  <img src="docs/images/preview.png" alt="Rainbow Toys Multi-Vendor Platform Architecture Interface Preview" width="100%" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);" />
-</div>
-
+ 
+ 
+ 
 
 Rainbow Toys is a front-end demo storefront built with Angular. Products come from the public DummyJSON API, login uses the DummyJSON demo auth API, and registration posts to a third-party API. There is no payment, no order backend and no real inventory.
 
@@ -46,11 +42,11 @@ graph TD
 ---
 
 ## 3. Tech Stack
-* **Framework**: Angular v20+
+* **Framework**: Angular 20 (`@angular/core` ^20.3.0 in `ecommerce/package.json` on master; Angular CLI ^21.0.3)
 * **Language**: TypeScript
 * **Styling**: Modular CSS + Bootstrap v5
 * **Notifications**: ngx-toastr v19
-* **Hosting**: Cloudflare Pages (CDN SPA Deployment)
+* **Hosting**: not deployed. A Cloudflare Pages workflow exists, but it needs account secrets and has not deployed this app. This is a demo project, not a production store.
 
 ---
 
@@ -71,10 +67,10 @@ graph TD
    ```bash
    npm run start
    ```
-   Open `http://localhost:4200` to view it in your browser.
+ Open `http://localhost:4200` to view it in your browser.
 
 4. **Production Build & Redirect Configuration**:
-   The build command compiles the Angular application and automatically outputs the SPA client-routing redirect file (`_redirects`) into the production output folder:
+ The build command compiles the Angular application and automatically outputs the SPA client-routing redirect file (`_redirects`) into the production output folder:
    ```bash
    npm run build
    ```
