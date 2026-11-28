@@ -81,6 +81,12 @@ graph TD
 
 ---
 
+## Tests
+
+From the `ecommerce` folder, run `npm test` (Karma and Jasmine, needs Chrome). The suite has 30 tests: smoke tests for each component, 5 tests for the checkout validators, and 8 tests for product filters, sort, pagination and the wishlist. All 30 pass on a fresh clone. They do not cover end-to-end flows.
+
+---
+
 ## 5. Deployment Configuration (Cloudflare Pages)
 
 The project is configured for deployment to **Cloudflare Pages** using the Wrangler CLI:
@@ -88,3 +94,4 @@ The project is configured for deployment to **Cloudflare Pages** using the Wrang
 npx wrangler pages deploy dist/ecommerce/browser --project-name=mega-ecommerce-project --branch=main
 ```
 
+Status: this repository is not currently deployed. The GitHub Actions workflow needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, which are not set. The Cloudflare project name in the workflow (`rainbow-toys`) differs from the one in the command above, so check which one is real before deploying.
