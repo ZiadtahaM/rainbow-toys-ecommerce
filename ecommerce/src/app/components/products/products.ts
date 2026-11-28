@@ -29,6 +29,9 @@ export class Products implements OnInit {
   priceRanges: string[] = ['All', 'Under $25', '$25-$50', 'Over $50'];
   searchTerm: string = '';
   sortBy: string = 'default';
+  currentPage = 1;
+  pageSize = 12;
+  wishlist = new Set<number>(JSON.parse(localStorage.getItem('wishlist') || '[]'));
   sortOptions: { value: string; label: string }[] = [
     { value: 'default', label: 'Featured' },
     { value: 'price-asc', label: 'Price: low to high' },
@@ -129,6 +132,34 @@ export class Products implements OnInit {
     }
 
     this.filteredProducts = filtered;
+    this.currentPage = 1;
+  }
+
+  get totalPages(): number {
+    return Math.max(1, Math.ceil(this.filteredProducts.length / this.pageSize));
+  }
+
+  get pages(): number[] {
+    return Array.from({ length: this.totalPages }, (_, i) => i + 1);
+  }
+
+  get pagedProducts(): any[] {
+    const start = (this.currentPage - 1) * this.pageSize;
+    return this.filteredProducts.slice(start, start + this.pageSize);
+  }
+
+  goToPage(page: number) {
+    if (page < 1 || page > this.totalPages) return;
+    this.currentPage = page;
+  }
+
+  toggleWishlist(id: number) {
+    if (this.wishlist.has(id)) {
+      this.wishlist.delete(id);
+    } else {
+      this.wishlist.add(id);
+    }
+    localStorage.setItem('wishlist', JSON.stringify([...this.wishlist]));
   }
 
   addTocCart(item: any) {
