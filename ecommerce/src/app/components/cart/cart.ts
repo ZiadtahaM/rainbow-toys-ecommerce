@@ -71,7 +71,7 @@ async placeOrder() {
   }
   
   getItemTotal(item: any) {
-    return item.price * item.quantity;
+    return this.api.getUnitPrice(item) * item.quantity;
   }
   
   continueShopping() {

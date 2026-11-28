@@ -196,10 +196,14 @@ deleteProduct(id: number): Observable<any> {
     localStorage.setItem('cart', JSON.stringify(this.cart));
   }
   
+  getUnitPrice(item: any): number {
+    return item.discountPercentage > 0 ? item.price * (1 - item.discountPercentage / 100) : item.price;
+  }
+
   getCartTotal() {
     let total = 0;
     for (let item of this.cart) {
-      total += item.price * item.quantity;
+      total += this.getUnitPrice(item) * item.quantity;
     }
     return total;
   }
