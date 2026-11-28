@@ -5,9 +5,10 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build && node -e \"require('fs').writeFileSync('dist/ecommerce/browser/_redirects', '/* /index.html 200\\n')\"",
-    "deploy": "gh-pages -d dist/ecommerce/browser", 
+    "deploy": "gh-pages -d dist/ecommerce/browser",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "e2e": "playwright test"
   },
   "prettier": {
     "printWidth": 100,
@@ -41,6 +42,7 @@
     "@angular/cli": "^21.0.3",
     "@angular/compiler-cli": "^20.3.0",
     "@compodoc/compodoc": "^1.1.32",
+    "@playwright/test": "^1.65.1",
     "@types/jasmine": "~5.1.0",
     "gh-pages": "^6.3.0",
     "jasmine-core": "~5.9.0",
