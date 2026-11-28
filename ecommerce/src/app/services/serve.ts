@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { tap } from 'rxjs/operators';
+import { map, switchMap, tap } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -42,7 +42,12 @@ isAdmin(): boolean {
     if (savedCart) {
       this.cart = JSON.parse(savedCart);
     }
-     this.role = (localStorage.getItem('role') as any) || 'user';
+    // The role is never read from localStorage (anyone can edit it in DevTools).
+    // It is re-fetched from the server (DummyJSON /auth/me) when a token exists.
+    localStorage.removeItem('role');
+    if (localStorage.getItem('token')) {
+      this.loadRole().subscribe({ error: () => { this.role = 'user'; } });
+    }
 
   }
   
@@ -78,8 +83,7 @@ isAdmin(): boolean {
           this.username = userData.first_name || userData.firstName;
           this.email = userData.email;
           this.isLogin = true;
-            let role = (this.username === 'emilys') ? 'admin' : 'user';
-      localStorage.setItem('role', role);
+          this.role = 'user';
         }
       })
     );
@@ -130,16 +134,27 @@ deleteProduct(id: number): Observable<any> {
       this.username = res.firstName || res.username;
       this.email = res.email;
       this.isLogin = true;
-      this.role = (username === 'emilys') ? 'admin' : 'user'; // Make emilys admin
-    localStorage.setItem('role', this.role);
-    }));
+    }),
+    // Ask the server who this user is; the role comes from its answer, not from the username typed.
+    switchMap((res: any) => this.loadRole().pipe(map(() => res)))
+    );
+  }
+
+  loadRole(): Observable<'admin' | 'user'> {
+    const token = localStorage.getItem('token');
+    return this.http.get('https://dummyjson.com/auth/me', {
+      headers: { Authorization: `Bearer ${token}` }
+    }).pipe(
+      map((me: any) => (me?.role === 'admin' ? 'admin' : 'user') as 'admin' | 'user'),
+      tap((r) => { this.role = r; })
+    );
   }
   
   logout() {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     localStorage.removeItem('userid');
-     localStorage.removeItem('role'); 
+    localStorage.removeItem('role');
     this.userid = null;
     this.username = null;
     this.email = null;
