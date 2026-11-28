@@ -1,12 +1,8 @@
-# Rainbow Toys E-Commerce Platform
-
-
 ## Visual Preview
 
-<div align="center">
-  <img src="docs/images/preview.png" alt="Rainbow Toys Multi-Vendor Platform Architecture Interface Preview" width="100%" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);" />
-</div>
-
+ 
+ 
+ 
 
 Rainbow Toys is a front-end demo storefront built with Angular. Products come from the public DummyJSON API, login uses the DummyJSON demo auth API, and registration posts to a third-party API. There is no payment, no order backend and no real inventory.
 
@@ -71,10 +67,10 @@ graph TD
    ```bash
    npm run start
    ```
-   Open `http://localhost:4200` to view it in your browser.
+ Open `http://localhost:4200` to view it in your browser.
 
 4. **Production Build & Redirect Configuration**:
-   The build command compiles the Angular application and automatically outputs the SPA client-routing redirect file (`_redirects`) into the production output folder:
+ The build command compiles the Angular application and automatically outputs the SPA client-routing redirect file (`_redirects`) into the production output folder:
    ```bash
    npm run build
    ```
@@ -83,7 +79,7 @@ graph TD
 
 ## Tests
 
-From the `ecommerce` folder, run `npm test` (Karma and Jasmine, needs Chrome). The suite has 34 tests: smoke tests for each component, 5 tests for the checkout validators, 8 tests for product filters, sort, pagination and the wishlist, and 4 tests for the admin role. All 34 pass on a fresh clone. They do not cover end-to-end flows.
+From the `ecommerce` folder, run `npm test` (Karma and Jasmine, needs Chrome). The suite has 36 tests: smoke tests for each component, 5 tests for the checkout validators, 8 tests for product filters, sort, pagination and the wishlist, 4 tests for the admin role, and 2 flow tests that run the real service and the real Checkout component (log in, add to cart, fail validation, place a demo order). All 36 pass on a fresh clone. They do not drive a real browser, so there is still no Cypress or Playwright end-to-end test.
 
 ---
 
