@@ -1,12 +1,18 @@
- 
- 
- 
+# Rainbow Toys E-Commerce Platform
+
+
+## Visual Preview
+
+<div align="center">
+  <img src="docs/images/preview.png" alt="Rainbow Toys Multi-Vendor Platform Architecture Interface Preview" width="100%" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);" />
+</div>
+
 
 Rainbow Toys is a front-end demo storefront built with Angular. Products come from the public DummyJSON API, login uses the DummyJSON demo auth API, and registration posts to a third-party API. There is no payment, no order backend and no real inventory.
 
 **What works today:** product list with category filter, price-range filter, search and sort; product detail page; cart with quantity changes saved in the browser; checkout form; login and register with a JWT header interceptor; route guards.
 
-**Known limits:** the admin role is decided in the browser, so the admin dashboard is a UI demo and not real access control. Placing an order only clears the cart in the browser and shows a message. It does not charge anyone or create an order anywhere. Unit tests are mostly generated stubs.
+**Known limits:** the admin role now comes from the DummyJSON `/auth/me` answer, not from localStorage or the username, but the app has no backend of its own, so the admin dashboard is still a UI demo (product add, edit and delete are simulated by DummyJSON). Placing an order only clears the cart in the browser and shows a message. It does not charge anyone or create an order anywhere. Unit tests are mostly generated stubs.
 
 ---
 
@@ -44,7 +50,7 @@ graph TD
 * **Language**: TypeScript
 * **Styling**: Modular CSS + Bootstrap v5
 * **Notifications**: ngx-toastr v19
-* **Hosting**: Cloudflare Pages project `mega-ecommerce-project` serves an earlier manual deploy at https://mega-ecommerce-project.pages.dev. This repository's GitHub Actions workflow has not deployed it (secrets missing), so the live site may not match the current code. Demo project, not a production store.
+* **Hosting**: Cloudflare Pages project `mega-ecommerce-project` serves an earlier deploy at https://mega-ecommerce-project.pages.dev. Older GitHub Actions runs (#18 and #19, April 2026) succeeded; the latest runs fail at the deploy step because the Cloudflare secrets are missing. The live site may not match the current code. Demo project, not a production store.
 
 ---
 
@@ -65,10 +71,10 @@ graph TD
    ```bash
    npm run start
    ```
- Open `http://localhost:4200` to view it in your browser.
+   Open `http://localhost:4200` to view it in your browser.
 
 4. **Production Build & Redirect Configuration**:
- The build command compiles the Angular application and automatically outputs the SPA client-routing redirect file (`_redirects`) into the production output folder:
+   The build command compiles the Angular application and automatically outputs the SPA client-routing redirect file (`_redirects`) into the production output folder:
    ```bash
    npm run build
    ```
@@ -77,7 +83,7 @@ graph TD
 
 ## Tests
 
-From the `ecommerce` folder, run `npm test` (Karma and Jasmine, needs Chrome). The suite has 30 tests: smoke tests for each component, 5 tests for the checkout validators, and 8 tests for product filters, sort, pagination and the wishlist. All 30 pass on a fresh clone. They do not cover end-to-end flows.
+From the `ecommerce` folder, run `npm test` (Karma and Jasmine, needs Chrome). The suite has 34 tests: smoke tests for each component, 5 tests for the checkout validators, 8 tests for product filters, sort, pagination and the wishlist, and 4 tests for the admin role. All 34 pass on a fresh clone. They do not cover end-to-end flows.
 
 ---
 
@@ -88,4 +94,4 @@ The project is configured for deployment to **Cloudflare Pages** using the Wrang
 npx wrangler pages deploy dist/ecommerce/browser --project-name=mega-ecommerce-project --branch=main
 ```
 
-Status: a Cloudflare Pages site exists at https://mega-ecommerce-project.pages.dev (project `mega-ecommerce-project`, deployed manually with Wrangler). It loads and shows the Rainbow Toys storefront, but its build date and code version are not recorded, so it may be older than this repository. The GitHub Actions workflow here has not deployed anything: it needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, which are not set, and it uses the project name `rainbow-toys`, which differs from `mega-ecommerce-project`.
+Status: a Cloudflare Pages site exists at https://mega-ecommerce-project.pages.dev (project `mega-ecommerce-project`, probably deployed by the April 2026 Actions runs #18 and #19, not confirmed). It loads and shows the Rainbow Toys storefront, but its build date and code version are not recorded, so it may be older than this repository. The GitHub Actions workflow here needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, which are not set, and it uses the project name `rainbow-toys`, which differs from `mega-ecommerce-project`.
