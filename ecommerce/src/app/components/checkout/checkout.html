@@ -115,7 +115,7 @@
             <p class="item-name">{{ item.title }}</p>
             <p class="item-amount">Amount: {{ item.quantity }}</p>
           </div>
-          <p class="item-price">${{ item.price * item.quantity }}</p>
+          <p class="item-price">${{ api.getUnitPrice(item) * item.quantity | number:'1.2-2' }}</p>
         </div>
       </div>
       
