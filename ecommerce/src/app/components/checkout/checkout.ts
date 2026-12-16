@@ -79,8 +79,8 @@ export class Checkout {
   }
   
   calculateTotals() {
-    this.subtotal = this.api.getCartTotal();
-    this.total = this.subtotal + this.shipping;
+    this.subtotal = Math.round(this.api.getCartTotal() * 100) / 100;
+    this.total = Math.round((this.subtotal + this.shipping) * 100) / 100;
   }
   
   placeOrder() {
@@ -93,7 +93,6 @@ export class Checkout {
     // Create order object
     const order = {
       userId: this.api.userid,
-      userToken: localStorage.getItem('token'),
       items: this.api.cart,
       shippingAddress: {
         firstName: this.firstName,
