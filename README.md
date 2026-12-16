@@ -79,7 +79,7 @@ graph TD
 
 ## Tests
 
-From the `ecommerce` folder, run `npm test` (Karma and Jasmine, needs Chrome). The suite has 36 tests: smoke tests for each component, 5 tests for the checkout validators, 8 tests for product filters, sort, pagination and the wishlist, 4 tests for the admin role, and 2 flow tests that run the real service and the real Checkout component (log in, add to cart, fail validation, place a demo order). All 36 pass on a fresh clone. They do not drive a real browser, so there is still no Cypress or Playwright end-to-end test.
+From the `ecommerce` folder, run `npm test` (Karma and Jasmine, needs Chrome). The suite has 40 tests: smoke tests for each component, the checkout validators, product filters, sort, pagination and the wishlist, the cart and checkout using the displayed price, the admin role, and two flow tests that run the real service and the real Checkout component (log in, add to cart, fail validation, place a demo order). All 40 pass on a fresh clone. They do not drive a real browser, so there is still no Cypress or Playwright end-to-end test.
 
 ---
 
