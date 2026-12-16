@@ -107,13 +107,13 @@ export class Products implements OnInit {
     if (this.selectedPriceRange !== 'All') {
       switch (this.selectedPriceRange) {
         case 'Under $25':
-          filtered = filtered.filter(product => product.price < 25);
+          filtered = filtered.filter(product => this.getPriceForDisplay(product) < 25);
           break;
         case '$25-$50':
-          filtered = filtered.filter(product => product.price >= 25 && product.price <= 50);
+          filtered = filtered.filter(product => this.getPriceForDisplay(product) >= 25 && this.getPriceForDisplay(product) <= 50);
           break;
         case 'Over $50':
-          filtered = filtered.filter(product => product.price > 50);
+          filtered = filtered.filter(product => this.getPriceForDisplay(product) > 50);
           break;
       }
     }
@@ -121,10 +121,10 @@ export class Products implements OnInit {
     // Sort
     switch (this.sortBy) {
       case 'price-asc':
-        filtered.sort((a, b) => a.price - b.price);
+        filtered.sort((a, b) => this.getPriceForDisplay(a) - this.getPriceForDisplay(b));
         break;
       case 'price-desc':
-        filtered.sort((a, b) => b.price - a.price);
+        filtered.sort((a, b) => this.getPriceForDisplay(b) - this.getPriceForDisplay(a));
         break;
       case 'name-asc':
         filtered.sort((a, b) => (a.title || '').localeCompare(b.title || ''));

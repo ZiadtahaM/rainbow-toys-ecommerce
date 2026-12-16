@@ -88,4 +88,21 @@ describe('Products filter, sort, pagination and wishlist', () => {
     c.toggleWishlist(5);
     expect(c.wishlist.has(5)).toBeFalse();
   });
+
+  it('sorts by the displayed (discounted) price, not the list price', () => {
+    c.productss = [
+      { id: 1, title: 'A', category: 'cars', price: 10, discountPercentage: 0 },
+      { id: 2, title: 'B', category: 'cars', price: 11, discountPercentage: 50 },
+    ];
+    c.onSortChange('price-asc');
+    expect(c.filteredProducts.map(p => p.id)).toEqual([2, 1]);
+    c.onSortChange('price-desc');
+    expect(c.filteredProducts.map(p => p.id)).toEqual([1, 2]);
+  });
+
+  it('price range filter uses the displayed price', () => {
+    c.productss = [{ id: 1, title: 'A', category: 'cars', price: 30, discountPercentage: 50 }];
+    c.filterByPriceRange('Under $25');
+    expect(c.filteredProducts.length).toBe(1);
+  });
 });
